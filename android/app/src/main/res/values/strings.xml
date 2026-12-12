@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">带节奏大师</string>
+    <string name="title_activity_main">带节奏大师</string>
+    <string name="package_name">com.ragebait.maestro</string>
+    <string name="custom_url_scheme">com.ragebait.maestro</string>
+</resources>

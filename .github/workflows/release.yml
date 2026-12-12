@@ -1,0 +1,113 @@
+name: Desktop and mobile release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  npm_config_replace_registry_host: always
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/make-windows.cjs
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path release -Force | Out-Null
+          $setup = Get-ChildItem out/make -Filter Setup.exe -Recurse | Select-Object -First 1
+          if (-not $setup) { throw 'Setup.exe was not produced.' }
+          Copy-Item $setup.FullName "release/Ragebait-Maestro-$env:GITHUB_REF_NAME-Setup.exe"
+          Compress-Archive -Path 'out/Ragebait Maestro-win32-x64/*' -DestinationPath "release/Ragebait-Maestro-$env:GITHUB_REF_NAME-win-x64-portable.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: release/*
+
+  android:
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - run: npm run android:sync
+      - run: ./gradlew assembleDebug
+        working-directory: android
+      - run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release/Ragebait-Maestro-$GITHUB_REF_NAME-android-debug.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-release
+          path: release/*
+
+  ios:
+    runs-on: macos-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save "@capacitor/ios@$(node -p "require('./node_modules/@capacitor/core/package.json').version")"
+      - run: npm run build
+      - run: npx cap add ios
+      - run: npx cap sync ios
+      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphoneos -destination 'generic/platform=iOS' -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO MARKETING_VERSION="${GITHUB_REF_NAME#v}" build
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload release
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          test -s Payload/App.app/public/index.html
+          ditto -c -k --keepParent Payload "release/Ragebait-Maestro-$GITHUB_REF_NAME-ios-unsigned.ipa"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-release
+          path: release/*
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: [windows, android, ios]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+      - name: Publish all five downloads for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git archive --format=zip --prefix="Ragevait_Maestro-$GITHUB_REF_NAME/" -o release/Source-code.zip HEAD
+          for file in release/*-Setup.exe release/*-portable.zip release/*.apk release/*.ipa release/Source-code.zip; do
+            test -s "$file"
+          done
+          gh release create "$GITHUB_REF_NAME" release/* --verify-tag \
+            --title "带节奏大师 $GITHUB_REF_NAME" \
+            --notes '在线试玩：https://shoufves.github.io/Ragevait_Maestro/
+
+          Windows x64 可选 Setup 安装版或 portable 免安装版。Android 为调试签名 APK，签名不同的旧版本不能直接覆盖安装。iOS 为未签名 IPA，需要使用自己的 Apple 证书与描述文件签名后才能安装。'

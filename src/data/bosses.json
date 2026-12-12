@@ -1,0 +1,278 @@
+[
+  {
+    "bossPost": {
+      "id": "boss_score",
+      "topic": "game",
+      "title": "评测大V吹爆神作，结果成就记录显示连新手村都没出。",
+      "text": "昨天某游戏大V发长文吹爆年度神作，通篇高喊我评测只看硬核玩法与真实体验，绝不恰烂钱。结果今天网友扒出他后台成就记录：游戏时长仅0.8小时，连第一章新手教程都没打完。大V目前拒绝回应，评论区已经彻底炸锅。"
+    },
+    "scriptedFloors": [
+      {
+        "id": "boss_score_f0",
+        "speaker": "troll_a",
+        "text": "0.8小时怎么了？顶级鉴赏家看开头半小时就能判断神作底蕴，不像你们只会刷时长。",
+        "playerChoices": [
+          {"id":"boss_score_f0_m","tier":"mild","text":"半小时连核心系统都没解锁吧，这么下结论是不是太草率了？","requiresParentId":"boss_score_f0","nextNpcId":"boss_score_f1"},
+          {"id":"boss_score_f0_c","tier":"classic","text":"没有吧，你太奥术了，建议直接云通关打十分。","requiresParentId":"boss_score_f0","nextNpcId":"boss_score_f1"},
+          {"id":"boss_score_f0_a","tier":"aggressive","text":"收了多少米啊连新手教程都没过就敢吹神作？孝子洗地都不看成就的？","requiresParentId":"boss_score_f0","nextNpcId":"boss_score_f1"},
+          {"id":"boss_score_f0_s","tier":"sarcastic","text":"太对了哥，建议以后游戏评分全按开机Logo加载速度来打😊","requiresParentId":"boss_score_f0","nextNpcId":"boss_score_f1"},
+          {"id":"boss_score_f0_rf","tier":"red_focus","text":"回！答！我！连第一关Boss长啥样都没见过怎么写的三千字评测？（祖安粗口）","requiresParentId":"boss_score_f0","nextNpcId":"boss_score_f1"},
+          {"id":"boss_score_f0_ra","tier":"red_aoe","text":"这圈子的恰饭大V和护主孝子全员拉完了！把玩家当傻子耍呢？（很脏的粗口）","requiresParentId":"boss_score_f0","nextNpcId":"boss_score_f1"}
+        ]
+      },
+      {
+        "id": "boss_score_f1",
+        "speaker": "troll_b",
+        "text": "人家大V说不定是线下媒体试玩版打通的呢？Steam只是补个票，黑子别太急。",
+        "requiresParentId": "boss_score_f0",
+        "playerChoices": [
+          {"id":"boss_score_f1_m","tier":"mild","text":"如果是线下试玩版，评测里总得提一句或者放张实机图吧？","requiresParentId":"boss_score_f1","nextNpcId":"boss_score_f2"},
+          {"id":"boss_score_f1_c","tier":"classic","text":"这么说，是那份不存在的线下媒体试玩版赢麻了！","requiresParentId":"boss_score_f1","nextNpcId":"boss_score_f2"},
+          {"id":"boss_score_f1_a","tier":"aggressive","text":"线下试玩版能提前半年解锁最终结局？造谣洗地都不打草稿的吗！","requiresParentId":"boss_score_f1","nextNpcId":"boss_score_f2"},
+          {"id":"boss_score_f1_s","tier":"sarcastic","text":"好好好，大V用精神连接通关的，Steam只是个挂件，顺从你🙏","requiresParentId":"boss_score_f1","nextNpcId":"boss_score_f2"},
+          {"id":"boss_score_f1_rf","tier":"red_focus","text":"他自己视频里用的就是昨天刚开服的PC截图！别搁这编瞎话！（祖安粗口）","requiresParentId":"boss_score_f1","nextNpcId":"boss_score_f2"},
+          {"id":"boss_score_f1_ra","tier":"red_aoe","text":"为了洗白一个恰饭博主连基本事实都不要了，结晶粉真是够童的！（祖安粗口）","requiresParentId":"boss_score_f1","nextNpcId":"boss_score_f2"}
+        ]
+      },
+      {
+        "id": "boss_score_f2",
+        "speaker": "npc",
+        "text": "等下，我刚去翻了大V评测视频里的截图，右上角明明写着版本号1.01，根本不是什么试玩版。",
+        "requiresParentId": "boss_score_f1",
+        "playerChoices": [
+          {"id":"boss_score_f2_m","tier":"mild","text":"这下实锤是正式版了，看大V本人怎么解释这0.8小时吧。","requiresParentId":"boss_score_f2","nextNpcId":"boss_score_f3"},
+          {"id":"boss_score_f2_c","tier":"classic","text":"别尬黑，版本号1.01只是数字，人家玩的是精神内测版😊","requiresParentId":"boss_score_f2","nextNpcId":"boss_score_f3"},
+          {"id":"boss_score_f2_a","tier":"aggressive","text":"实锤啪啪打脸！刚才说线下试玩的那位孝子呢，出来走两步啊？","requiresParentId":"boss_score_f2","nextNpcId":"boss_score_f3"},
+          {"id":"boss_score_f2_s","tier":"sarcastic","text":"哇，原来1.01正式版也是媒体特供版呀，长见识了🙏","requiresParentId":"boss_score_f2","nextNpcId":"boss_score_f3"},
+          {"id":"boss_score_f2_rf","tier":"red_focus","text":"铁证摆在这了还嘴硬吗？快把你主子的通稿收回去吧！（很脏的粗口）","requiresParentId":"boss_score_f2","nextNpcId":"boss_score_f3"},
+          {"id":"boss_score_f2_ra","tier":"red_aoe","text":"全楼洗地的水军怎么突然集体哑巴了？接着编啊！（说了一些很难听的粗口）","requiresParentId":"boss_score_f2","nextNpcId":"boss_score_f3"}
+        ]
+      },
+      {
+        "id": "boss_score_f3",
+        "speaker": "poster",
+        "text": "你们别抓着时长不放了！我评测写的是情绪价值和艺术立意，打不打通关重要吗？",
+        "requiresParentId": "boss_score_f2",
+        "playerChoices": [
+          {"id":"boss_score_f3_m","tier":"mild","text":"可你开头不是说自己“只看硬核玩法与真实体验”吗？怎么改口了。","requiresParentId":"boss_score_f3","nextNpcId":"boss_score_f4"},
+          {"id":"boss_score_f3_c","tier":"classic","text":"没有吧，拟态物质了，情绪价值确实看封面就能给十分。","requiresParentId":"boss_score_f3","nextNpcId":"boss_score_f4"},
+          {"id":"boss_score_f3_a","tier":"aggressive","text":"昨天还“只看硬核玩法”，今天改口“情绪价值”，脸都不要了？（互联网粗口）","requiresParentId":"boss_score_f3","nextNpcId":"boss_score_f4"},
+          {"id":"boss_score_f3_s","tier":"sarcastic","text":"太对了哥，建议下次直接对着游戏宣传片写评测，更省电😊","requiresParentId":"boss_score_f3","nextNpcId":"boss_score_f4"},
+          {"id":"boss_score_f3_rf","tier":"red_focus","text":"回旋镖砸脸上了疼不疼？自己说过的话当放屁是吧？（祖安粗口）","requiresParentId":"boss_score_f3","nextNpcId":"boss_score_f4"},
+          {"id":"boss_score_f3_ra","tier":"red_aoe","text":"博主亲自下场打滚、粉丝疯狂捂嘴，这出大戏真是夯爆了！（祖安粗口）","requiresParentId":"boss_score_f3","nextNpcId":"boss_score_f4"}
+        ]
+      },
+      {
+        "id": "boss_score_f4",
+        "speaker": "troll_a",
+        "text": "算了，跟你们这群没买游戏的穷鬼说不清，免费的原神不玩跑这酸人家商单。",
+        "requiresParentId": "boss_score_f3",
+        "playerChoices": [
+          {"id":"boss_score_f4_m","tier":"mild","text":"大家质疑的是评测不真实，怎么又扯到买没买游戏上了？","requiresParentId":"boss_score_f4","nextNpcId":"boss_score_f5"},
+          {"id":"boss_score_f4_c","tier":"classic","text":"那就是想看大V连夜删评道歉🍡","requiresParentId":"boss_score_f4","nextNpcId":"boss_score_f5"},
+          {"id":"boss_score_f4_a","tier":"aggressive","text":"终于承认是商单了是吧？嘴瓢露出鸡脚了吧孝子！","requiresParentId":"boss_score_f4","nextNpcId":"boss_score_f5"},
+          {"id":"boss_score_f4_s","tier":"sarcastic","text":"典中典之“你酸”，谢谢哥帮大V亲自坐实恰烂钱🙏","requiresParentId":"boss_score_f4","nextNpcId":"boss_score_f5"},
+          {"id":"boss_score_f4_rf","tier":"red_focus","text":"好家伙直接自爆是商单了！拿钱办事还要立牌坊恶心谁呢！（祖安粗口）","requiresParentId":"boss_score_f4","nextNpcId":"boss_score_f5"},
+          {"id":"boss_score_f4_ra","tier":"red_aoe","text":"绷典孝乐急全让你们演完了！带着这波商单一起寄吧！（很脏的粗口）","requiresParentId":"boss_score_f4"}
+        ]
+      },
+      {
+        "id": "boss_score_f5",
+        "speaker": "poster",
+        "text": "（博主已将本帖设为仅粉丝可评论，并连夜删除了置顶评测长文。）",
+        "requiresParentId": "boss_score_f4",
+        "playerChoices": []
+      }
+    ],
+    "highEnergyMentions": [
+      {"id":"boss_score_at0","text":"你买得起首发豪华版吗就在这质疑大V的游戏理解？"},
+      {"id":"boss_score_at1","text":"云玩家差不多得了，0.8小时的含金量你这种NPC懂个屁。"},
+      {"id":"boss_score_at2","text":"没有吧，你太敏感了，人家那是看一眼就通关的天才理解。"},
+      {"id":"boss_score_at3","text":"急了急了，是不是你自己想恰商单没恰到才破防的？"}
+    ]
+  },
+  {
+    "bossPost": {
+      "id": "boss_cup",
+      "topic": "food",
+      "title": "人均两百的网红手作店，后厨被拍到整箱撕调理包。",
+      "text": "某人均两百的网红匠心手作餐厅昨晚翻车了。博主上周才在视频里信誓旦旦保证凌晨四点现熬高汤，绝不用半成品，贵有贵的道理。昨晚却被外卖员拍到后厨堆满成箱调理包，厨师正在批量撕袋进微波炉。现在商家还在控评。"
+    },
+    "scriptedFloors": [
+      {
+        "id": "boss_cup_f0",
+        "speaker": "troll_a",
+        "text": "别造谣了，那是人家自己的中央厨房配送的半成品，怎么就不算独家手作？",
+        "playerChoices": [
+          {"id":"boss_cup_f0_m","tier":"mild","text":"中央厨房配送跟宣传的“凌晨四点现熬”还是有很大区别吧？","requiresParentId":"boss_cup_f0","nextNpcId":"boss_cup_f1"},
+          {"id":"boss_cup_f0_c","tier":"classic","text":"没有吧，手撕调理包袋子也是纯手工，确实算手作。","requiresParentId":"boss_cup_f0","nextNpcId":"boss_cup_f1"},
+          {"id":"boss_cup_f0_a","tier":"aggressive","text":"卖两百块一碗给我上微波炉加热？这也能洗你是老板亲戚吗！","requiresParentId":"boss_cup_f0","nextNpcId":"boss_cup_f1"},
+          {"id":"boss_cup_f0_s","tier":"sarcastic","text":"太对了哥，以后便利店关东煮也应该卖人均两百叫匠心手作😊","requiresParentId":"boss_cup_f0","nextNpcId":"boss_cup_f1"},
+          {"id":"boss_cup_f0_rf","tier":"red_focus","text":"塑料袋上印着保质期十二个月呢！这也敢叫现熬？（祖安粗口）","requiresParentId":"boss_cup_f0","nextNpcId":"boss_cup_f1"},
+          {"id":"boss_cup_f0_ra","tier":"red_aoe","text":"给预制菜刺客洗地的水军全员拉完了！祝你们天天吃调理包！（很脏的粗口）","requiresParentId":"boss_cup_f0","nextNpcId":"boss_cup_f1"}
+        ]
+      },
+      {
+        "id": "boss_cup_f1",
+        "speaker": "troll_b",
+        "text": "贵是贵了点，但吃了不烧心啊！微波炉掌控火候难道不需要厨师手艺吗？",
+        "requiresParentId": "boss_cup_f0",
+        "playerChoices": [
+          {"id":"boss_cup_f1_m","tier":"mild","text":"微波炉按个三分钟谁都会吧，主要问题是宣传欺诈。","requiresParentId":"boss_cup_f1","nextNpcId":"boss_cup_f2"},
+          {"id":"boss_cup_f1_c","tier":"classic","text":"这么说，是那台八百瓦的微波炉厨神赢麻了！","requiresParentId":"boss_cup_f1","nextNpcId":"boss_cup_f2"},
+          {"id":"boss_cup_f1_a","tier":"aggressive","text":"把“拧微波炉旋钮”吹成厨师手艺，你的脸皮比调理包塑料袋还厚？","requiresParentId":"boss_cup_f1","nextNpcId":"boss_cup_f2"},
+          {"id":"boss_cup_f1_s","tier":"sarcastic","text":"夯爆了，建议米其林三星直接发给格兰仕和美的🙏","requiresParentId":"boss_cup_f1","nextNpcId":"boss_cup_f2"},
+          {"id":"boss_cup_f1_rf","tier":"red_focus","text":"花两百块去餐厅听微波炉叮一声响？你脑子被门夹了吧！（祖安粗口）","requiresParentId":"boss_cup_f1","nextNpcId":"boss_cup_f2"},
+          {"id":"boss_cup_f1_ra","tier":"red_aoe","text":"大冤种花钱吃工业科技还在这夸不烧心，真把我看笑了！（祖安粗口）","requiresParentId":"boss_cup_f1","nextNpcId":"boss_cup_f2"}
+        ]
+      },
+      {
+        "id": "boss_cup_f2",
+        "speaker": "npc",
+        "text": "卧槽我放大看照片了，箱子上面印的根本不是他家名字，是某宝三十块钱一袋的通用批发料理包！",
+        "requiresParentId": "boss_cup_f1",
+        "playerChoices": [
+          {"id":"boss_cup_f2_m","tier":"mild","text":"如果连品牌都不是自家的，那基本就是纯纯贴牌翻车了。","requiresParentId":"boss_cup_f2","nextNpcId":"boss_cup_f3"},
+          {"id":"boss_cup_f2_c","tier":"classic","text":"别尬黑，那叫联名款高汤，三十块的是原料，一百七卖的是情绪价值。","requiresParentId":"boss_cup_f2","nextNpcId":"boss_cup_f3"},
+          {"id":"boss_cup_f2_a","tier":"aggressive","text":"三十块批发的料理包转手卖两百！黑心商家怎么不去抢银行？（互联网粗口）","requiresParentId":"boss_cup_f2","nextNpcId":"boss_cup_f3"},
+          {"id":"boss_cup_f2_s","tier":"sarcastic","text":"哇，原来某宝同款叫独家秘方呀，老板真是商业鬼才😊","requiresParentId":"boss_cup_f2","nextNpcId":"boss_cup_f3"},
+          {"id":"boss_cup_f2_rf","tier":"red_focus","text":"刚才吹中央厨房的那位呢？某宝批发价三十一袋怎么洗？（祖安粗口）","requiresParentId":"boss_cup_f2","nextNpcId":"boss_cup_f3"},
+          {"id":"boss_cup_f2_ra","tier":"red_aoe","text":"网红店十家九家都是这种贴牌智商税，吹的人全员NPC！（很脏的粗口）","requiresParentId":"boss_cup_f2","nextNpcId":"boss_cup_f3"}
+        ]
+      },
+      {
+        "id": "boss_cup_f3",
+        "speaker": "poster",
+        "text": "其实大家吃个网红店图的就是个出片和氛围，你们何必盯着后厨较真呢，喝点丝瓜汤消消火吧。",
+        "requiresParentId": "boss_cup_f2",
+        "playerChoices": [
+          {"id":"boss_cup_f3_m","tier":"mild","text":"上周视频里可是你亲口保证“绝不用半成品”的，现在怎么变成图个氛围了？","requiresParentId":"boss_cup_f3","nextNpcId":"boss_cup_f4"},
+          {"id":"boss_cup_f3_c","tier":"classic","text":"那就是想看博主把上周视频连夜设为私密🍡","requiresParentId":"boss_cup_f3","nextNpcId":"boss_cup_f4"},
+          {"id":"boss_cup_f3_a","tier":"aggressive","text":"恰完黑心广告钱就劝消费者“喝丝瓜汤消火”？你良心被调理包喂了吧！","requiresParentId":"boss_cup_f3","nextNpcId":"boss_cup_f4"},
+          {"id":"boss_cup_f3_s","tier":"sarcastic","text":"对对对，以后饭店改名叫摄影棚算了，菜是道具，不能吃🙏","requiresParentId":"boss_cup_f3","nextNpcId":"boss_cup_f4"},
+          {"id":"boss_cup_f3_rf","tier":"red_focus","text":"上周吹现熬的是你，今天劝别较真的也是你！双标狗滚出克！（祖安粗口）","requiresParentId":"boss_cup_f3","nextNpcId":"boss_cup_f4"},
+          {"id":"boss_cup_f3_ra","tier":"red_aoe","text":"探店博主跟黑心商家穿一条裤子骗人，全都给我进局子吧！（说了一些很难听的粗口）","requiresParentId":"boss_cup_f3","nextNpcId":"boss_cup_f4"}
+        ]
+      },
+      {
+        "id": "boss_cup_f4",
+        "speaker": "troll_a",
+        "text": "说到底你们就是平时吃不起两百块的餐厅，在这拿预制菜当借口发泄怨气罢了。",
+        "requiresParentId": "boss_cup_f3",
+        "playerChoices": [
+          {"id":"boss_cup_f4_m","tier":"mild","text":"花两百吃真现炒没问题，花两百吃三十块料理包才叫冤大头吧。","requiresParentId":"boss_cup_f4","nextNpcId":"boss_cup_f5"},
+          {"id":"boss_cup_f4_c","tier":"classic","text":"没有吧，你太精确了，只有人上人才配吃三十块钱的微波炉料理。","requiresParentId":"boss_cup_f4","nextNpcId":"boss_cup_f5"},
+          {"id":"boss_cup_f4_a","tier":"aggressive","text":"吃个预制菜还吃出阶层优越感了？冤大头当出斯德哥尔摩综合症是吧！","requiresParentId":"boss_cup_f4","nextNpcId":"boss_cup_f5"},
+          {"id":"boss_cup_f4_s","tier":"sarcastic","text":"太对了哥，祝您顿顿两百块吃某宝三十元料理包，吃到饱😊","requiresParentId":"boss_cup_f4","nextNpcId":"boss_cup_f5"},
+          {"id":"boss_cup_f4_rf","tier":"red_focus","text":"穷鬼都嫌你这贴牌料理包寒酸！也就你当个宝舔！（祖安粗口）","requiresParentId":"boss_cup_f4","nextNpcId":"boss_cup_f5"},
+          {"id":"boss_cup_f4_ra","tier":"red_aoe","text":"水军洗到最后只能人身攻击说人穷，真是彻底输光了！（很脏的粗口）","requiresParentId":"boss_cup_f4"}
+        ]
+      },
+      {
+        "id": "boss_cup_f5",
+        "speaker": "npc",
+        "text": "最新消息：市监局已经上门检查了，店家刚才发了个公告说“仅是员工私自尝试”。",
+        "requiresParentId": "boss_cup_f4",
+        "playerChoices": []
+      }
+    ],
+    "highEnergyMentions": [
+      {"id":"boss_cup_at0","text":"吃不起就直说，别拿着几张后厨照片在这酸人均两百的餐厅。"},
+      {"id":"boss_cup_at1","text":"人家用的是高端冷链锁鲜技术，跟你嘴里的地沟油预制菜能一样？"},
+      {"id":"boss_cup_at2","text":"没有吧，你太敏感了，三十块和两百块差的是主厨的灵魂摆盘。"},
+      {"id":"boss_cup_at3","text":"急了急了，是不是隔壁竞争对手派你来黑人家的？"}
+    ]
+  },
+  {
+    "bossPost": {
+      "id": "boss_replay",
+      "topic": "streamer",
+      "title": "主播0-8超鬼怒斥队友全员演员，官方回放一出全网绷不住了。",
+      "text": "某百万粉游戏主播昨晚排位打出了0-8的战绩，下播前怒斥四个路人队友全是收钱演我的演员，还把路人ID挂出来让粉丝冲。今天官方回放流出来，这主播闪现撞墙、关键大招全空。结果粉丝团还在超话洗地说是队友不配合。"
+    },
+    "scriptedFloors": [
+      {
+        "id": "boss_replay_f0",
+        "speaker": "troll_b",
+        "text": "战绩0-8怎么了？哥哥那是主动上前吃技能帮队友拉扯空间，你们看懂了吗？",
+        "playerChoices": [
+          {"id":"boss_replay_f0_m","tier":"mild","text":"可回放里他闪现撞墙的时候，队友根本不在旁边啊。","requiresParentId":"boss_replay_f0","nextNpcId":"boss_replay_f1"},
+          {"id":"boss_replay_f0_c","tier":"classic","text":"没有吧，0-8属于顶级战术性送死，把对面喂饱好撑死他们。","requiresParentId":"boss_replay_f0","nextNpcId":"boss_replay_f1"},
+          {"id":"boss_replay_f0_a","tier":"aggressive","text":"闪现撞墙叫拉扯空间？结晶粉的洗地话术真是越编越逆天了！","requiresParentId":"boss_replay_f0","nextNpcId":"boss_replay_f1"},
+          {"id":"boss_replay_f0_s","tier":"sarcastic","text":"太对了哥，建议把阵亡界面直接改名叫战术贡献榜😊","requiresParentId":"boss_replay_f0","nextNpcId":"boss_replay_f1"},
+          {"id":"boss_replay_f0_rf","tier":"red_focus","text":"回！答！我！零杠八送成提款机怎么还能吹成拉扯的？（祖安粗口）","requiresParentId":"boss_replay_f0","nextNpcId":"boss_replay_f1"},
+          {"id":"boss_replay_f0_ra","tier":"red_aoe","text":"护主护到连眼睛都瞎了，这帮结晶粉全员唐完了！（很脏的粗口）","requiresParentId":"boss_replay_f0","nextNpcId":"boss_replay_f1"}
+        ]
+      },
+      {
+        "id": "boss_replay_f1",
+        "speaker": "troll_a",
+        "text": "那个大招也不是空大，是往草丛里威慑对面打野，结果路人队友居然不敢跟上。",
+        "requiresParentId": "boss_replay_f0",
+        "playerChoices": [
+          {"id":"boss_replay_f1_m","tier":"mild","text":"对面打野当时在下路露头呢，草丛里根本没人啊。","requiresParentId":"boss_replay_f1","nextNpcId":"boss_replay_f2"},
+          {"id":"boss_replay_f1_c","tier":"classic","text":"这么说，是那片空草丛被主播的气势彻底威慑赢麻了！","requiresParentId":"boss_replay_f1","nextNpcId":"boss_replay_f2"},
+          {"id":"boss_replay_f1_a","tier":"aggressive","text":"对面打野在下路带线，他往上半区空气放个大叫威慑？f8fq！","requiresParentId":"boss_replay_f1","nextNpcId":"boss_replay_f2"},
+          {"id":"boss_replay_f1_s","tier":"sarcastic","text":"好好好，草丛里的空气今天也是差点被吓出闪现🙏","requiresParentId":"boss_replay_f1","nextNpcId":"boss_replay_f2"},
+          {"id":"boss_replay_f1_rf","tier":"red_focus","text":"小地图上五个红点全在对面呢！威慑鬼啊威慑！（祖安粗口）","requiresParentId":"boss_replay_f1","nextNpcId":"boss_replay_f2"},
+          {"id":"boss_replay_f1_ra","tier":"red_aoe","text":"为了洗白主播把空大吹成威慑，你们粉丝团是不是集体没长眼？（祖安粗口）","requiresParentId":"boss_replay_f1","nextNpcId":"boss_replay_f2"}
+        ]
+      },
+      {
+        "id": "boss_replay_f2",
+        "speaker": "npc",
+        "text": "被挂出来网暴的那个路人打野刚才发声明了，他昨晚全程没看直播，开局还给主播让了两个蓝。",
+        "requiresParentId": "boss_replay_f1",
+        "playerChoices": [
+          {"id":"boss_replay_f2_m","tier":"mild","text":"让了蓝还要被挂出来骂演员，路人确实太惨了。","requiresParentId":"boss_replay_f2","nextNpcId":"boss_replay_f3"},
+          {"id":"boss_replay_f2_c","tier":"classic","text":"别尬黑，路人让蓝肯定是别有用心，想用蓝Buff撑死哥哥😊","requiresParentId":"boss_replay_f2","nextNpcId":"boss_replay_f3"},
+          {"id":"boss_replay_f2_a","tier":"aggressive","text":"自己菜得抠脚还挂无辜路人网暴？这主播简直烂透了！（互联网粗口）","requiresParentId":"boss_replay_f2","nextNpcId":"boss_replay_f3"},
+          {"id":"boss_replay_f2_s","tier":"sarcastic","text":"哇，让两个蓝都能被打成演员，以后排到哥哥只能跪着玩了🙏","requiresParentId":"boss_replay_f2","nextNpcId":"boss_replay_f3"},
+          {"id":"boss_replay_f2_rf","tier":"red_focus","text":"路人让了蓝还被你家粉丝追着私信骂，道歉呢？（祖安粗口）","requiresParentId":"boss_replay_f2","nextNpcId":"boss_replay_f3"},
+          {"id":"boss_replay_f2_ra","tier":"red_aoe","text":"一群跟着主播乱咬无辜路人的结晶粉，祝你们排位把把0-8！（很脏的粗口）","requiresParentId":"boss_replay_f2","nextNpcId":"boss_replay_f3"}
+        ]
+      },
+      {
+        "id": "boss_replay_f3",
+        "speaker": "poster",
+        "text": "就算我操作失误了几波，路人看到我是百万粉主播不会让着我点吗？态度的事你们懂不懂！",
+        "requiresParentId": "boss_replay_f2",
+        "playerChoices": [
+          {"id":"boss_replay_f3_m","tier":"mild","text":"排位大家都是平等的玩家，粉丝多也不是挂人网暴的理由吧。","requiresParentId":"boss_replay_f3","nextNpcId":"boss_replay_f4"},
+          {"id":"boss_replay_f3_c","tier":"classic","text":"那就是想看主播下播后被平台约谈🍡","requiresParentId":"boss_replay_f3","nextNpcId":"boss_replay_f4"},
+          {"id":"boss_replay_f3_a","tier":"aggressive","text":"百万粉主播很了不起吗？排位成了你的个人皇位了是吧？（互联网粗口）","requiresParentId":"boss_replay_f3","nextNpcId":"boss_replay_f4"},
+          {"id":"boss_replay_f3_s","tier":"sarcastic","text":"对对对，建议游戏官方给大主播加个免死金牌，对面见了必须跪下😊","requiresParentId":"boss_replay_f3","nextNpcId":"boss_replay_f4"},
+          {"id":"boss_replay_f3_rf","tier":"red_focus","text":"昨天说人家是收钱演员，今天又要人家让着你？脸呢！（祖安粗口）","requiresParentId":"boss_replay_f3","nextNpcId":"boss_replay_f4"},
+          {"id":"boss_replay_f3_ra","tier":"red_aoe","text":"饭圈流氓文化全让这帮主播带进游戏圈了，真是恶心透顶！（说了一些很难听的粗口）","requiresParentId":"boss_replay_f3","nextNpcId":"boss_replay_f4"}
+        ]
+      },
+      {
+        "id": "boss_replay_f4",
+        "speaker": "troll_b",
+        "text": "行行行都是哥哥的错行了吧？黑子连粉丝牌都没有就在这高潮，f8fq够童的。",
+        "requiresParentId": "boss_replay_f3",
+        "playerChoices": [
+          {"id":"boss_replay_f4_m","tier":"mild","text":"理屈词穷就开始查粉丝牌，这确实不太体面了。","requiresParentId":"boss_replay_f4","nextNpcId":"boss_replay_f5"},
+          {"id":"boss_replay_f4_c","tier":"classic","text":"没有吧，你太精确了，没充钱确实不配评价0-8的神级操作。","requiresParentId":"boss_replay_f4","nextNpcId":"boss_replay_f5"},
+          {"id":"boss_replay_f4_a","tier":"aggressive","text":"终于装不下去了开始喷脏了？带着你的粉丝牌一起滚吧！","requiresParentId":"boss_replay_f4","nextNpcId":"boss_replay_f5"},
+          {"id":"boss_replay_f4_s","tier":"sarcastic","text":"阿一古，结晶粉彻底急眼开始复读弹幕烂梗啦？好怕怕哦🙏","requiresParentId":"boss_replay_f4","nextNpcId":"boss_replay_f5"},
+          {"id":"boss_replay_f4_rf","tier":"red_focus","text":"充钱当孝子还充出优越感了？看我举报键按不按烂你！（祖安粗口）","requiresParentId":"boss_replay_f4","nextNpcId":"boss_replay_f5"},
+          {"id":"boss_replay_f4_ra","tier":"red_aoe","text":"绷典孝乐急全齐了！今天全网一起吃这直播间的瓜吃到饱！（很脏的粗口）","requiresParentId":"boss_replay_f4"}
+        ]
+      },
+      {
+        "id": "boss_replay_f5",
+        "speaker": "poster",
+        "text": "（直播间因恶意挂人引发大规模节奏，已被平台临时切流整改。）",
+        "requiresParentId": "boss_replay_f4",
+        "playerChoices": []
+      }
+    ],
+    "highEnergyMentions": [
+      {"id":"boss_replay_at0","text":"你先把粉丝牌亮出来看看，白嫖路人有什么资格指点哥哥？"},
+      {"id":"boss_replay_at1","text":"阿一古，黑子连0-8的战术拉扯都看不懂，段位有黑铁吗？"},
+      {"id":"boss_replay_at2","text":"没有吧，你太敏感了，哥哥挂路人ID是为了帮路人涨粉。"},
+      {"id":"boss_replay_at3","text":"急了急了，被房管禁言过一次就来这记仇造谣是吧？"}
+    ]
+  }
+]
