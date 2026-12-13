@@ -19,7 +19,7 @@ const server=http.createServer((request,response)=>{
 server.listen(0,'127.0.0.1',()=>{
   const address=server.address()
   const url='http://127.0.0.1:'+address.port+prefix
-  const child=spawn(process.execPath,[path.join(__dirname,'smoke-ui.cjs'),url],{stdio:'inherit',env:process.env})
+  const child=spawn(process.execPath,[path.join(__dirname,'smoke-ui.cjs'),url,...process.argv.slice(2)],{stdio:'inherit',env:process.env})
   child.on('error',error=>{console.error(error);server.close();process.exitCode=1})
   child.on('exit',code=>{server.close();process.exitCode=code??1})
 })

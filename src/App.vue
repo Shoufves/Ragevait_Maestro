@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, triggerRef, watch } from 'vue'
 import { App as NativeApp } from '@capacitor/app'
 import { Capacitor, type PluginListenerHandle } from '@capacitor/core'
-import { Activity, ArrowLeft, ArrowRight, AudioLines, Award, Bell, ChevronRight, Coins, Eye, Flame, Flag, GitFork, Heart, House, LockKeyhole, LogOut, MessageCircle, Radio, RefreshCw, ShieldAlert, ShieldCheck, TrendingUp, Trophy, UserRound, Volume2, VolumeX, Zap } from 'lucide-vue-next'
+import { Activity, ArrowLeft, ArrowRight, Award, Bell, ChevronRight, Coins, Eye, Flame, Flag, GitFork, Heart, House, LockKeyhole, LogOut, MessageCircle, Radio, RefreshCw, Settings, ShieldAlert, ShieldCheck, TrendingUp, Trophy, UserRound, VolumeX, Zap } from 'lucide-vue-next'
 import {modes, preference, type Difficulty} from './core/difficulty'
 import {courses, finishCourse, passed, readTraining, saveTraining, unlocked} from './core/training'
 import AccountPage from './views/AccountPage.vue'
@@ -28,10 +28,18 @@ import {challenges} from './core/bosses'
 import { avatarUrl, loadProfile, saveProfile, type Profile } from './utils/profile'
 import { npcTierMeta, type NpcTier } from './data/replyPools'
 import { returnWhisper, unsentWhisper } from './data/secrets'
-import { beep, enableSound } from './utils/sound'
+import { audioSettings, beep as sound, enableSound, finishIntro, setAudioHidden } from './utils/sound'
+import LaunchScreen from './components/LaunchScreen.vue'
+import SoundSettings from './components/SoundSettings.vue'
 import StatChange from './components/StatChange.vue'
 import { useStatFeedback } from './utils/statFeedback'
 
+const launching = ref(true)
+function enterApp() {
+  if (!launching.value) return
+  launching.value = false
+  finishIntro()
+}
 const profile = ref(loadProfile())
 const game = shallowRef<Game | null>(null)
 const tour = shallowRef<GuidedRun | null>(null)
@@ -44,7 +52,7 @@ const achieveStore = ref(loadAchievements())
 const achieveToast = ref<AchievementDef | null>(null)
 const achieveToastId = ref(0)
 let achieveTimer: ReturnType<typeof setTimeout>
-type MetaPanel='quit'|'achievements'|'leaderboard'|'courses'|'normal'|'hard'
+type MetaPanel='settings'|'quit'|'achievements'|'leaderboard'|'courses'|'normal'|'hard'
 const metaPanel=ref<MetaPanel|''>('')
 const gateCourse=computed(()=>metaPanel.value==='hard' && training.value.advanced?'hard':'normal')
 const leaderRev = ref(0)
@@ -70,6 +78,10 @@ function selectMode(mode:Difficulty) {
   closeMeta()
 }
 function openMeta(which: MetaPanel) {
+  if (which==='settings' && tour.value) {
+    metaPanel.value = which
+    return
+  }
   if(tour.value || panel.value || (game.value?.warning && !game.value.ending)) return
   tick()
   if(which==='quit' && (!game.value || game.value.ending)) return
@@ -82,7 +94,7 @@ function openMeta(which: MetaPanel) {
 function closeMeta() {
   if(metaPanel.value) last=performance.now()
   metaPanel.value = ''
-  game.value?.clock.resume('meta')
+  if (!tour.value) game.value?.clock.resume('meta')
 }
 function finishRun() {
   if (metaPanel.value!=='quit' || !game.value || tour.value) return
@@ -171,8 +183,6 @@ function rememberFeed() {
   history=game.value.content.savedHistory
   try {localStorage.setItem('ragebait.scenes.v1',JSON.stringify(history))} catch { /* session history is retained */ }
 }
-const muted = ref(false)
-try { muted.value = localStorage.getItem('ragebait.muted') === '1' } catch { /* optional preference */ }
 const clockText = (ms: number) => Math.floor(ms / 60000) + '分' + String(Math.floor(ms / 1000) % 60).padStart(2, '0') + '秒'
 const fmt = (n: number) => n.toLocaleString('zh-CN')
 const posts = computed(() => game.value?.visibleFeed.map(id => game.value!.posts.find(p => p.id === id)!).filter(Boolean) ?? [])
@@ -228,13 +238,7 @@ const returnLine=computed(()=>game.value?.current && returnLines.get(game.value.
 let away:{post:Post;since:number}|null=null
 const handles: PluginListenerHandle[] = []
 const pageTop = () => window.scrollTo({top: 0, behavior: 'instant'})
-function sound(kind: Parameters<typeof beep>[0]) { if (!muted.value) beep(kind) }
 const moodCause=useStatFeedback(game,sound)
-function toggleSound() {
-  muted.value = !muted.value
-  if (!muted.value) { enableSound(); sound('reply') }
-  try { localStorage.setItem('ragebait.muted', muted.value ? '1' : '0') } catch { /* optional preference */ }
-}
 function tick() {
   const time = performance.now()
   const g = game.value
@@ -251,6 +255,7 @@ function tick() {
   last = time
 }
 function syncVisibility() {
+  setAudioHidden(document.hidden || nativeHidden)
   tick()
   const g=game.value,p=g?.current
   if (document.hidden || nativeHidden) {
@@ -285,7 +290,6 @@ function start(identity: Profile,difficulty:Difficulty) {
   feedScroll=0; rememberFeed()
   pageTop()
   if(difficulty==='easy' && training.value.basic==='new') startTour('easy')
-  else if (!muted.value) enableSound()
 }
 function restart() {
   if (tour.value) return
@@ -298,7 +302,6 @@ function restart() {
 function startTour(mode:Difficulty) {
   const g=game.value
   if (tour.value || panel.value || g?.ending || g?.warning || (mode==='hard' && !training.value.advanced)) return
-  if (!muted.value) enableSound()
   closeMeta()
   suspended={game:g,menus,threadScroll,feedScroll,y:window.scrollY,focused:focused.value,hidden:readoutHidden.value}
   g?.clock.pauses.add('tour')
@@ -444,6 +447,7 @@ function quoteText(c?:Comment) {
 function authorName(c?:Comment) { return c?.actor?.name || (c?.author==='alt'?'临时小号':profile.value?.name || '练习账号') }
 function npcGrade(tier:Tier) { return npcTierMeta[tier as NpcTier]?.label ?? '吃瓜路人' }
 function back() {
+  if (launching.value) { enterApp(); return true }
   if (metaPanel.value) { closeMeta(); return true }
   if (game.value?.warning || panel.value) { close(); return true }
   if (game.value?.current && !game.value.ending) { leave(); return true }
@@ -484,6 +488,9 @@ watch(() => game.value?.ending, async ending => {
 onMounted(async () => {
   last = performance.now()
   interval = setInterval(tick, 200)
+  setAudioHidden(document.hidden)
+  window.addEventListener('click',enableSound,true)
+  window.addEventListener('keydown',enableSound,true)
   document.addEventListener('visibilitychange', syncVisibility)
   window.addEventListener('keydown', keydown)
   window.addEventListener('scroll',scrollRoom,{passive:true})
@@ -493,6 +500,9 @@ onMounted(async () => {
   }
 })
 onUnmounted(() => {
+  window.removeEventListener('click',enableSound,true)
+  window.removeEventListener('keydown',enableSound,true)
+  setAudioHidden(true)
   clearInterval(interval); clearTimeout(floatTimer); clearTimeout(achieveTimer); cancelAnimationFrame(scrollRaf)
   document.removeEventListener('visibilitychange', syncVisibility); window.removeEventListener('keydown', keydown)
   window.removeEventListener('scroll',scrollRoom)
@@ -500,8 +510,12 @@ onUnmounted(() => {
 })
 </script>
 <template>
-  <header class="mast"><div class="mast-inner"><div class="wordmark"><span class="logomark"><AudioLines :size="25" :stroke-width="3"/></span><strong>带节奏大师</strong><small>RAGEBAIT MAESTRO</small></div>
-    <div class="mast-actions"><button class="sound" title="成就系统" @click="openMeta('achievements')"><Award :size="18"/><span>成就</span></button><button class="sound" title="排行榜" @click="openMeta('leaderboard')"><Trophy :size="18"/><span>排行榜</span></button><button v-if="!game?.ending && !tour" class="sound" @click="openMeta('courses')">新手教程</button><button class="sound" :title="muted ? '开启声音' : '关闭声音'" :aria-label="muted ? '开启声音' : '关闭声音'" @click="toggleSound"><component :is="muted ? VolumeX : Volume2" :size="18"/><span>{{ muted ? '已静音' : '声音开启' }}</span></button></div></div></header>
+  <LaunchScreen v-if="launching" @done="enterApp"/>
+  <template v-else>
+  <header class="mast"><div class="mast-inner"><div class="wordmark"><img class="logomark" src="/maestro.svg" alt=""><strong>带节奏大师</strong><small>RAGEBAIT MAESTRO</small></div>
+    <div class="mast-actions"><button class="sound" title="成就系统" @click="openMeta('achievements')"><Award :size="18"/><span>成就</span></button><button class="sound" title="排行榜" @click="openMeta('leaderboard')"><Trophy :size="18"/><span>排行榜</span></button><button v-if="!game?.ending && !tour" class="sound" @click="openMeta('courses')">新手教程</button>
+      <button class="sound" title="设置" aria-label="设置" :disabled="!!tour" @click="openMeta('settings')"><component :is="audioSettings.muted ? VolumeX : Settings" :size="18"/><span>设置</span></button>
+    </div></div></header>
   <div v-if="!game || (tour && !suspended?.game)" v-show="!game">
     <AccountPage :previous="profile" :training="training" :difficulty="difficulty" @select="selectMode" @start="start"/>
   </div>
@@ -707,7 +721,8 @@ onUnmounted(() => {
     </Drawer>
   </div>
   <div v-if="achieveToast" :key="achieveToastId" class="achieve-toast" :class="{secret:achieveToast.hidden}" role="status"><Award :size="20"/><div><strong>{{achieveToast.hidden?'隐藏成就':'成就解锁'}} · {{achieveToast.title}}</strong><small>{{achieveToast.desc}}</small></div></div>
-  <Drawer v-if="metaPanel==='achievements'" key="achievements" title="成就系统" wide @close="closeMeta"><AchievementBoard :store="achieveStore"/></Drawer>
+  <Drawer v-if="metaPanel==='settings'" class="settings-overlay" key="settings" title="设置" @close="closeMeta"><SoundSettings/></Drawer>
+  <Drawer v-else-if="metaPanel==='achievements'" key="achievements" title="成就系统" wide @close="closeMeta"><AchievementBoard :store="achieveStore"/></Drawer>
   <Drawer v-else-if="metaPanel==='leaderboard'" key="leaderboard" title="全网排行榜" wide @close="closeMeta"><LeaderboardBoard :rev="leaderRev" :difficulty="game?.difficulty"/></Drawer>
   <Drawer v-else-if="metaPanel==='quit'" key="quit" title="退出本局？" @close="closeMeta">
     <p v-if="game">游戏已暂停。现在退出将按 <b>{{fmt(game.finalScore)}} 分</b> 结算，计入完成局数和{{game.mode.name}}排行榜。结算后无法继续本局。</p>
@@ -733,5 +748,6 @@ onUnmounted(() => {
       <button class="text-button" @click="closeMeta">暂不切换</button>
     </div>
   </Drawer>
-  <TutorialCoach v-if="tour" :run="tour" :rev="tourRev" @next="tourNext" @answer="tourAnswer" @skip="endTour(false)"/>
+  <TutorialCoach v-if="tour" :run="tour" :rev="tourRev" @next="tourNext" @answer="tourAnswer" @skip="endTour(false)" @settings="openMeta('settings')"/>
+  </template>
 </template>

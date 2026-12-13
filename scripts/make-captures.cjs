@@ -11,6 +11,11 @@ async function main() {
   try {
     const page=await browser.newPage({viewport:{width:896,height:392}})
     const session=await page.context().newCDPSession(page)
+    const font=await require('node:fs/promises').readFile(path.resolve(__dirname,'../public/fonts/feed-sc.woff'))
+    await page.evaluate(async data=>{
+      const face=new FontFace('Feed SC','url(data:font/woff;base64,'+data+')',{weight:'100 900'})
+      document.fonts.add(await face.load())
+    },font.toString('base64'))
     for(const row of rows) {
       const [id]=row
       await page.evaluate(([id,kind,title,a,b,percent])=>{
@@ -31,7 +36,7 @@ async function main() {
             node.style.fontSize=(parseFloat(node.style.fontSize)-1)+'px'
           if(node.offsetWidth>width) throw Error('Text overflow: '+id)
         }
-        document.body.style.cssText='margin:0;font:32px/1.4 "Microsoft YaHei",sans-serif;color:#15191f;background:'+light
+        document.body.style.cssText='margin:0;font:32px/1.4 "Feed SC",sans-serif;color:#15191f;background:'+light
         if(kind==='chat') {
           document.body.style.background='#ededed'
           el('‹','left:32px;top:4px;font-size:54px')
@@ -76,7 +81,7 @@ async function main() {
           }
         } else if(kind==='cut') {
           document.body.style.background='#080808'
-          el(a+'\n'+b,'color:white;top:117px;text-align:center;width:100%;font:40px/1.95 SimSun,serif')
+          el(a+'\n'+b,'color:white;top:117px;text-align:center;width:100%;font:40px/1.95 "Feed SC",sans-serif')
         } else {
           const game=kind==='rank'
           if(game) {

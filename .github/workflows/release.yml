@@ -74,6 +74,15 @@ jobs:
       - run: npm install --no-save "@capacitor/ios@$(node -p "require('./node_modules/@capacitor/core/package.json').version")"
       - run: npm run build
       - run: npx cap add ios
+      - name: Apply game icon and launch artwork
+        run: |
+          assets=ios/App/App/Assets.xcassets
+          test -f "$assets/AppIcon.appiconset/AppIcon-512@2x.png"
+          cp branding/app.png "$assets/AppIcon.appiconset/AppIcon-512@2x.png"
+          for file in "$assets"/Splash.imageset/*.png; do
+            test -f "$file"
+            cp branding/splash.png "$file"
+          done
       - run: npx cap sync ios
       - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphoneos -destination 'generic/platform=iOS' -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO MARKETING_VERSION="${GITHUB_REF_NAME#v}" build
       - name: Package unsigned IPA

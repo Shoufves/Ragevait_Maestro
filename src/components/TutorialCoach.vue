@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import {computed,onBeforeUnmount,onMounted,ref} from 'vue'
-import {ArrowRight,Hand,Sparkles} from 'lucide-vue-next'
+import {ArrowRight,Hand,Settings,Sparkles} from 'lucide-vue-next'
 import type {GuidedRun} from '../core/guidedRun'
 const props=defineProps<{run:GuidedRun;rev:number}>()
-const emit=defineEmits<{next:[];skip:[];answer:[number]}>()
+const emit=defineEmits<{next:[];skip:[];answer:[number];settings:[]}>()
 interface Rect {x:number;y:number;w:number;h:number}
 const view=computed(()=>{
   void props.rev
@@ -79,7 +79,7 @@ function skip() {
   skipTimer=setTimeout(()=>{confirming.value=false},3000)
 }
 function key(e:KeyboardEvent) {
-  if(e.key==='ArrowRight' && !view.value.check && !e.repeat && ['info','recap'].includes(view.value.mode) && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); emit('next') }
+  if(e.key==='ArrowRight' && !view.value.check && !e.repeat && ['info','recap'].includes(view.value.mode) && !(e.target instanceof HTMLInputElement) && !document.querySelector('.settings-overlay')) { e.preventDefault(); emit('next') }
 }
 onMounted(()=>{ raf=requestAnimationFrame(loop); window.addEventListener('keydown',key) })
 onBeforeUnmount(()=>{ cancelAnimationFrame(raf); window.removeEventListener('keydown',key); clearTimeout(skipTimer) })
@@ -91,7 +91,9 @@ onBeforeUnmount(()=>{ cancelAnimationFrame(raf); window.removeEventListener('key
     <Hand v-if="rect && view.mode==='click'" class="finger" :size="30" :style="finger"/>
     <Transition name="card" mode="out-in">
       <section :key="view.id" ref="card" class="card" :class="view.mode" :style="{left:pos.left+'px',top:pos.top+'px'}" role="region" aria-live="polite" aria-label="新手教程">
-        <header><span class="chap">{{run.course.name}}课 · {{view.ch+1}}. {{run.course.chapters[view.ch]}}</span><span class="dots" aria-hidden="true"><i v-for="(_,i) in run.course.chapters" :key="i" :class="{on:i<view.ch,now:i===view.ch}"></i></span></header>
+        <header><span class="chap">{{run.course.name}}课 · {{view.ch+1}}. {{run.course.chapters[view.ch]}}</span><span class="dots" aria-hidden="true"><i v-for="(_,i) in run.course.chapters" :key="i" :class="{on:i<view.ch,now:i===view.ch}"></i></span>
+          <button class="coach-settings" title="设置" aria-label="教学设置" @click="emit('settings')"><Settings :size="16"/></button>
+        </header>
         <h3><Sparkles v-if="view.mode==='recap'" :size="18"/>{{view.title}}</h3>
         <p v-for="(line,i) in view.lines" :key="i" class="line" :style="{animationDelay:(view.mode==='recap'?i*.18:i*.05)+'s'}">{{line}}</p>
         <p v-if="confirming && run.game.difficulty!=='easy'" class="notice">退出后要从头练。已通过的课不受影响。</p>
@@ -122,6 +124,8 @@ onBeforeUnmount(()=>{ cancelAnimationFrame(raf); window.removeEventListener('key
 .card {pointer-events:auto;background:#fffefa;border-radius:8px;box-shadow:0 10px 40px #10181655,0 0 0 1px #d8ddd6}
 .card {position:fixed;width:min(380px,calc(100% - 24px));padding:15px 16px 18px;display:grid;gap:7px;overflow:hidden}
 .card header {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--accent);font-weight:700}
+.coach-settings {margin:-8px -6px -8px 0; padding:9px; color:var(--muted)}
+.chap {margin-right:auto}
 .dots {display:flex;gap:3px}.dots i {width:7px;height:7px;border-radius:50%;background:var(--line)}.dots .on {background:var(--green)}.dots .now {background:var(--accent);transform:scale(1.25)}
 .card h3 {font-size:17px;line-height:1.4;display:flex;align-items:center;gap:6px}
 .line {font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:#34403b;animation:rise .35s backwards}

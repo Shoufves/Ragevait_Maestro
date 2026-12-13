@@ -18,6 +18,7 @@ onBeforeUnmount(() => {
 function trap(e: KeyboardEvent) {
   if (e.key !== 'Tab') return
   const buttons = Array.from(panel.value?.querySelectorAll<HTMLElement>('button:not(:disabled), [href], input:not(:disabled), summary') ?? [])
+    .filter(el => el.getClientRects().length)
   const first = buttons[0], last = buttons.at(-1)
   if ((e.shiftKey && [first, panel.value].includes(document.activeElement as HTMLElement)) || (!e.shiftKey && document.activeElement === last)) {
     e.preventDefault(); (e.shiftKey ? last : first)?.focus()

@@ -29,3 +29,5 @@ Thumbs.db
 .DS_Store
 ios/
 Payload/
+/*.md
+!/README.md
